@@ -43,9 +43,9 @@ void do_various_things(TDy dy)
 
 This is a bit more involved--you need to know that timers are `PetscLogEvent` objects, for example, and you need to name your timers--but not too difficult. As you might have guessed, `TDY_START_FUNCTION_TIMER` and `TDY_STOP_FUNCTION_TIMER` are just wrappers around these constructs. `TDyStartTimer` and `TDyStopTimer` are themselves just macros that call `PetscLogEventBegin` and `PetscLogEventEnd`, so you can always use those if you want more control.
 
-## Logging Stages
+## Profiling Stages
 
-PETSc allows up to 10 logging "stages" to be defined so that you can organize your profiling into sections. These stages can be named for convenience. You can enter and exit a named stage with calls to `TDyEnterStage(stageName)` and `TDyExitStage(stageName)`, where `stageName` is a string containing the name of the stage.
+PETSc allows up to 10 logging/profiling "stages" to be defined so that you can organize your profiling into sections. These stages can be named for convenience. You can enter and exit a named stage with calls to `TDyEnterProfilingStage(stageName)` and `TDyExitProfilingStage(stageName)`, where `stageName` is a string containing the name of the stage.
 
 TDycore provides these named stages, registering them in `TDyInit`:
 
@@ -53,7 +53,7 @@ TDycore provides these named stages, registering them in `TDyInit`:
 * `"TDycore Stepping"`, for timestepping
 * `"TDycore I/O"`, for checkpointing, restarting, generating visualizations.
 
-You can register your own named stages with `TDyAddTimerStage(stageName)`. All of this machinery is a thin wrapper around PETSc's `PetscLogStage` mechanism, which you can use if you prefer. The functions and macros above just simplify the bookkeeping.
+You can register your own named stages with `TDyAddProfilingStage(stageName)`. All of this machinery is a thin wrapper around PETSc's `PetscLogStage` mechanism, which you can use if you prefer. The functions and macros above just simplify the bookkeeping.
 
 ## Generating Profiling Logs
 
