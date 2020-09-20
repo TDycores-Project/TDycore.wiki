@@ -45,7 +45,7 @@ This is a bit more involved--you need to know that timers are `PetscLogEvent` ob
 
 ## Profiling Stages
 
-PETSc allows up to 10 logging/profiling "stages" to be defined so that you can organize your profiling into sections. These stages can be named for convenience. You can enter and exit a named stage with calls to `TDyEnterProfilingStage(stageName)` and `TDyExitProfilingStage(stageName)`, where `stageName` is a string containing the name of the stage.
+PETSc allows an arbitrary number of logging/profiling "stages" to be defined so that you can organize your profiling into sections. These stages can be named for convenience. You can enter and exit a named stage with calls to `TDyEnterProfilingStage(stageName)` and `TDyExitProfilingStage(stageName)`, where `stageName` is a string containing the name of the stage.
 
 TDycore provides these named stages, registering them in `TDyInit`:
 
