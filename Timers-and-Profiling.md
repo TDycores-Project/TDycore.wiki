@@ -57,4 +57,4 @@ You can register your own named stages with `TDyAddProfilingStage(stageName)`. A
 
 ## Generating Profiling Logs
 
-Adding timers to a code is only part of profiling. You also need to generate profiling reports for runs of interest! Fortunately, this is easy--just add the `-tdytimers` flag to your command line arguments to generate a performance log. This log is named `tdycore_profile.log`. It's a text file containing all performance data collected by PETSc. The timers you've created will show up in the profile just like those embedded in the PETSc library.
+Adding timers to a code is only part of profiling. You also need to generate profiling reports for runs of interest! Fortunately, this is easy--just add the `-tdy_timers` flag to your command line arguments to generate a performance log. This log is named `tdycore_profile.csv`. It's a comma-separated variable file containing all performance data collected by PETSc. The timers you've created will show up in the profile just like those embedded in the PETSc library.
