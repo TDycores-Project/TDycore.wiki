@@ -11,3 +11,14 @@ PetscErrorCode TDyFinalize(void);
 ```
 
 Use this instead of `MPI_Finalize` or `PetscFinalize`. This ensures that all TDycore subsystems properly free their resources.
+
+## Fortran 90 Interface
+
+We offer two equivalent subroutines for Fortran 90, similar to their PETSc counterparts:
+
+```
+TDyInit(ierr)
+TDyFinalize(ierr)
+```
+
+Both accept an integer that stores an error code if these subroutines encounter an issue.
