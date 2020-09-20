@@ -31,17 +31,29 @@ void do_various_things(TDy dy)
   ... // Stuff happens here
 
   // Now we want to time a block of code in the middle of the function.
-  PetscLogEvent timer = TDY_GET_TIMER("important things");
-  TDY_START_TIMER("important things");
+  PetscLogEvent timer = TDyGetTimer("important things");
+  TDyStartTimer(timer);
   ... // Important things happen here!
-  TDY_STOP_TIMER("important things");
+  TDyStopTimer(timer);
 
   ... // Other stuff happens here
 
 }
 ```
 
-This is a bit more involved--you need to know that timers are `PetscLogEvent` objects, for example, and you need to name your timers--but not too difficult. As you might have guessed, `TDY_START_FUNCTION_TIMER` and `TDY_STOP_FUNCTION_TIMER` are just wrappers around these constructs.
+This is a bit more involved--you need to know that timers are `PetscLogEvent` objects, for example, and you need to name your timers--but not too difficult. As you might have guessed, `TDY_START_FUNCTION_TIMER` and `TDY_STOP_FUNCTION_TIMER` are just wrappers around these constructs. `TDyStartTimer` and `TDyStopTimer` are themselves just macros that call `PetscLogEventBegin` and `PetscLogEventEnd`, so you can always use those if you want more control.
+
+## Logging Stages
+
+PETSc allows up to 10 logging "stages" to be defined so that you can organize your profiling into sections. These stages can be named for convenience. You can enter and exit a named stage with calls to `TDyEnterStage(stageName)` and `TDyExitStage(stageName)`, where `stageName` is a string containing the name of the stage.
+
+TDycore provides these named stages, registering them in `TDyInit`:
+
+* `"Dycore Setup"`: for creating meshes, setting up initial conditions, calculating time-independent matrices and vectors, etc.
+* `"TDycore Stepping"`, for timestepping
+* `"TDycore I/O"`, for checkpointing, restarting, generating visualizations.
+
+You can register your own named stages with `TDyAddStage(stageName)`. All of this machinery is a thin wrapper around PETSc's `PetscLogStage` mechanism, which you can use if you prefer. The functions and macros above just simplify the bookkeeping.
 
 ## Generating Profiling Logs
 
