@@ -7,7 +7,7 @@ PetscErrorCode TDyInit(int argc, char* argv[]);
 Call this function where you would ordinarily call `MPI_Init` or `PetscInitialize`. Similarly, we have defined a finalization function to be called at the end of a TDycore-based program:
 
 ```
-void TDyFinalize(void);
+PetscErrorCode TDyFinalize(void);
 ```
 
 Use this instead of `MPI_Finalize` or `PetscFinalize`. This ensures that all TDycore subsystems properly free their resources.
