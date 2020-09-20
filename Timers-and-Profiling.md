@@ -53,7 +53,7 @@ TDycore provides these named stages, registering them in `TDyInit`:
 * `"TDycore Stepping"`, for timestepping
 * `"TDycore I/O"`, for checkpointing, restarting, generating visualizations.
 
-You can register your own named stages with `TDyAddStage(stageName)`. All of this machinery is a thin wrapper around PETSc's `PetscLogStage` mechanism, which you can use if you prefer. The functions and macros above just simplify the bookkeeping.
+You can register your own named stages with `TDyAddTimerStage(stageName)`. All of this machinery is a thin wrapper around PETSc's `PetscLogStage` mechanism, which you can use if you prefer. The functions and macros above just simplify the bookkeeping.
 
 ## Generating Profiling Logs
 
