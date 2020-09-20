@@ -23,7 +23,7 @@ There's no need to understand PETSc's logging objects--everything is done for yo
 
 ### Manually-Created Timers
 
-Sometimes you want to time something that happens in the middle of a function. You can do this by calling the `TDY_GET_TIMER` function with the `TDY_START_TIMER` and `TDY_STOP_TIMER` macros:
+Sometimes you want to time something that happens in the middle of a function. You can do this by calling the `TDyGetTimer` function with the `TDyStartTimer` and `TDyStopTimer` macros:
 
 ```
 void do_various_things(TDy dy)
