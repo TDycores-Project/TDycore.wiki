@@ -4,7 +4,13 @@ Because the TDycore library uses MPI, PETSc, and other subsystems, we have defin
 PetscErrorCode TDyInit(int argc, char* argv[]);
 ```
 
-Call this function where you would ordinarily call `MPI_Init` or `PetscInitialize`. Similarly, we have defined a finalization function to be called at the end of a TDycore-based program:
+Call this function where you would ordinarily call `MPI_Init` or `PetscInitialize`. It has no effect on subsequent calls. You can check whether the library has been initialized with a call to
+
+```
+PetscBool TDyInitialized(void);
+```
+
+Similarly, we have defined a finalization function to be called at the end of a TDycore-based program:
 
 ```
 PetscErrorCode TDyFinalize(void);
