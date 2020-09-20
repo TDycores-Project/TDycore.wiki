@@ -4,7 +4,7 @@ We use PETSc's [Logging machinery](https://www.mcs.anl.gov/petsc/petsc-current/d
 
 The subsystem for timers and profiling is defined almost entirely in `tdytimers.h]`.
 
-When a dycore is initialized, a registry of timers is created with a call to `TDyInitTimers()`. Once this is done, you can manipulate timers with functions/macros as described below. Make sure you include the `tdytimers.h` file wherever you use these timers.
+When a dycore is initialized, a registry of timers is created when you call `TDyInit()`. Once this is done, you can manipulate timers with functions/macros as described below. Make sure you include the `tdytimers.h` file wherever you use these timers.
 
 ### Function-Level Profiling
 
