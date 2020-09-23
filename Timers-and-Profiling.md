@@ -49,7 +49,7 @@ PETSc allows an arbitrary number of logging/profiling "stages" to be defined so 
 
 TDycore provides these named stages, registering them in `TDyInit`:
 
-* `"Dycore Setup"`: for creating meshes, setting up initial conditions, calculating time-independent matrices and vectors, etc.
+* `"TDycore Setup"`: for creating meshes, setting up initial conditions, calculating time-independent matrices and vectors, etc.
 * `"TDycore Stepping"`, for timestepping
 * `"TDycore I/O"`, for checkpointing, restarting, generating visualizations.
 
