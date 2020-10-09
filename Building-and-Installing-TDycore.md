@@ -30,7 +30,7 @@ can properly configure and install PETSc on your system.
    depending on how you're configuring it.
    ```
    export PETSC_DIR=$PWD    # (e.g. if you're using bash)
-   export PETSC_DIR=debug   # (for debug config)
+   export PETSC_ARCH=debug   # (for debug config)
    ./configure \
      --with-cc=mpicc \
      --with-cxx=mpicxx \
