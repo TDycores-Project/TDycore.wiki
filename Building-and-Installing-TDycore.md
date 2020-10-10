@@ -3,7 +3,7 @@ To build TDycores, you need
 * [CMake](https://cmake.org/) version 3.10+
 * GNU Make
 * Decent C, C++, and Fortran compilers
-* [PETSc](https://www.mcs.anl.gov/petsc/), git revision `1a6d72e33c`
+* [PETSc](https://www.mcs.anl.gov/petsc/), release 3.14 (tagged `v3.14`),
   installed as described below, with `PETSC_DIR` and `PETSC_ARCH` environment
   variables set accordingly.
 
@@ -22,7 +22,7 @@ can properly configure and install PETSc on your system.
 2. Set the repo to the correct revision.
    ```
    cd petsc
-   git checkout 1a6d72e33c
+   git checkout v3.14
    ```
 3. Set `PETSC_DIR` and `PETSC_ARCH`, and then run PETSc's `configure` script.
    The value of `PETSC_ARCH` doesn't matter--it's just a name for your build
