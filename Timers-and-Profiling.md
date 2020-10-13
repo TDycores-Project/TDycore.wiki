@@ -58,3 +58,31 @@ You can register your own named stages with `TDyAddProfilingStage(stageName)`. A
 ## Generating Profiling Logs
 
 Adding timers to a code is only part of profiling. You also need to generate profiling reports for runs of interest! Fortunately, this is easy--just add the `-tdy_timers` flag to your command line arguments to generate a performance log. This log is named `tdycore_profile.csv`. It's a comma-separated variable file containing all performance data collected by PETSc. The timers you've created will show up in the profile just like those embedded in the PETSc library.
+
+If you'd rather look at the traditional profiling/log data dumped by PETSc, you can use the `-log_view` flag to have PETSc print that information to the standard output.
+
+## Interpreting Profile Data with TDyProf
+
+If you've generated a `tdycore_profile.csv` file, you can use a tool called `tdyprof` (located in the `tools/ subdirectory of the source tree). This Python script digests the contents of the CSV file you give it and generates nicely-formatted reports for desired information. Use it thus:
+
+```
+tdyprof <profile.csv> <command> [options]
+```
+
+or just type `tdyprof` by itself to see its usage information. Currently, it has only one command, "topN", which shows you the top N most time-intensive measurements in your run. For example:
+
+```
+tdyprof richards_demo_profile.csv top10
+tdyprof: showing top 10 hits:
+          Stage Name                               Event Name       Time             FLOP
+          Main Stage                                  summary    12.6833       1.3097e+09
+          Main Stage                                  summary    12.6704      1.30989e+09
+          Main Stage               TDyTimeIntegratorRunToTime    11.9438       1.3039e+09
+          Main Stage               TDyTimeIntegratorRunToTime    11.9438      1.30372e+09
+          Main Stage                                SNESSolve     11.924       1.3039e+09
+          Main Stage                                SNESSolve     11.924      1.30372e+09
+          Main Stage                         SNESJacobianEval    10.6063      1.36184e+08
+          Main Stage              TDyMPFAOSNESJacobian_3DMesh    10.6062      1.36184e+08
+          Main Stage                         SNESJacobianEval    10.6058      1.36198e+08
+          Main Stage              TDyMPFAOSNESJacobian_3DMesh    10.6057      1.36198e+08
+```
