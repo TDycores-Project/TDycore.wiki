@@ -6,6 +6,7 @@ To build TDycores, you need
 * [PETSc](https://www.mcs.anl.gov/petsc/), release 3.14 (tagged `v3.14`),
   installed as described below, with `PETSC_DIR` and `PETSC_ARCH` environment
   variables set accordingly.
+* 'autoconf' and 'automake' for Pnetcdf. On Mac you can use Homebrew to get these. 
 
 For the purposes of illustration, let's assume you're using the `gcc`, `g++`,
 and `gfortran` compilers.
