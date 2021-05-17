@@ -3,12 +3,17 @@ This project supports the creation of unit tests: simple, small programs that te
 Because TDycore is a high performance simulator, we support parallel MPI-based unit tests. MPI programs are more complicated to debug than serial ones, so we modify the usual cmocka testing approach to support a mode in which exactly one test is run for each invocation of a test suite. We use a special function called `run_selected_tests` in the `main` function for each of the test suites to provide a protocol for the caller of the test executable. This function is defined in `src/tests/tdycore_tests.h` and has the following signature:
 
 ```
-int run_selected_tests(int argc, char *argv[], const struct CMUnitTest tests[], int nproc); 
+int run_selected_tests(int argc,
+                       char **argv,
+                       void init_func(int, char**),
+                       const struct CMUnitTest tests[],
+                       int nproc); 
 ```
 
 where
 
 * `argc` and `argv` are the command line arguments passed to your `main` function
+* `init_func` is a pointer to a function that, if non-NULL, is called with `argc` and `argv` with any command to the test harness removed.
 * `tests` is an array of CMocka unit tests that make up your test suite (see existing tests in `src/tests` for examples)
 * `nproc` is the number of MPI processes that should be used to invoke this test suite by the build system
 
